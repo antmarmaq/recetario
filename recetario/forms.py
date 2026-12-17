@@ -28,7 +28,7 @@ class RecipeForm(forms.ModelForm):
 
     class Meta:
         model = Recipe
-        fields = ["name", "ingredients", "instructions", "categories"]
+        fields = ["name", "instructions", "categories"]
 
 
 class RecipeIngredientForm(forms.ModelForm):
@@ -47,7 +47,7 @@ RecipeIngredientFormSet = inlineformset_factory(
     form=RecipeIngredientForm,
     extra=1,
     can_delete=True,
-    min_num=1,
+    min_num=0,
     validate_min=True,
 )
 

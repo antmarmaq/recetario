@@ -1,27 +1,62 @@
 {% extends 'base.html' %}
 {% block dynamic_content %}
 <form method="POST">
-    {% csrf_token %} <!-- ESCUDO ANTI-HACKERS OBLIGATORIO -->
-    <h3>Ingredients</h3>
+  {% csrf_token %} <!-- ESCUDO ANTI-HACKERS OBLIGATORIO -->
+  {{ form.as_p }}  <!-- Imprimir todos los inputs en forma de Párrafos -->
+  
+  <h3>Ingredients</h3>
     {{ formset.management_form }}
     {{ formset.non_form_errors }}
     
     <div id="ingredient-forms">
       {% for form in formset %}
-        <div class="ingredient-row">
+        <div class="ingredient-row"{% if form.DELETE.value %} hidden{% endif %}>
           {{ form.id }}
-          {{ form.ingredient }} {{ form.quantity }}
-          {% if form.instance.id %}
-            {{ form.DELETE }} Remove
-          {% endif %}
+          {{ form.ingredient }}
+          {{ form.quantity }}
+          <span hidden> {{ form.DELETE }}</span>
+          <button type="button" class="remove-ingredient">➖Remove ingredient</button>
           {{ form.errors }}
         </div>
       {% endfor %}
     </div>
 
-    <button type="button" id="add-ingredient">➕</button>
+    <template id="ingredient-row-template">
+      <div class="ingredient-row">
+        {{ formset.empty_form.id }}
+        {{ formset.empty_form.ingredient }}
+        {{ formset.empty_form.quantity }}
+        <span hidden>{{ formset.empty_form.DELETE }}</span>
+        <button type="button" class="remove-ingredient">➖ Remove</button>
+      </div>
+    </template>
 
-    {{ form.as_p }}  <!-- Imprimir todos los inputs en forma de Párrafos -->
+    <button type="button" id="add-ingredient">➕ Add</button>
+
     <button type="submit">Save</button>
 </form>
+
+<script>
+  const container = document.getElementById("ingredient-forms");
+  const template = document.getElementById("ingredient-row-template");
+  const totalInput = document.querySelector('input[name$="-TOTAL_FORMS"]');
+
+  document.getElementById("add-ingredient").addEventListener("click", () => {
+    const index = Number(totalInput.value);
+    container.insertAdjacentHTML(
+      "beforeend",
+      template.innerHTML.replaceAll("__prefix__", index)
+    );
+    totalInput.value = index + 1;
+  });
+
+  container.addEventListener("click", (event) => {
+    const button = event.target.closest(".remove-ingredient");
+    if (!button) return;
+    const row = button.closest(".ingredient-row");
+    row.querySelector('input[name$="-DELETE"]').checked = true;
+    row.querySelectorAll("[required]").forEach((el) => (el.required = false));
+    row.hidden = true;
+  });
+</script>
 {% endblock %}

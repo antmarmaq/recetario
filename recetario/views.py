@@ -7,6 +7,8 @@ from django.db.models import Avg
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
+from recetario_core.logger import logger
+
 from .forms import (
     CategoryForm,
     CustomRegisterForm,
@@ -37,7 +39,8 @@ def view_new_category(request):
     if request.method == "POST":
         form = CategoryForm(request.POST)
         if form.is_valid():
-            form.save()
+            category = form.save()
+            logger.info(f"New category: {category.name}")
             return redirect("categories")
 
     else:
@@ -53,7 +56,8 @@ def view_edit_category(request, category_id):
     if request.method == "POST":
         form = CategoryForm(request.POST, instance=old_category)
         if form.is_valid():
-            form.save()
+            category = form.save()
+            logger.info(f"Category {old_category.name} renamed to {category.name}")
             return redirect("categories")
         else:
             form = CategoryForm(instance=old_category)
