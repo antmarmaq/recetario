@@ -23,7 +23,7 @@ class User(AbstractUser):
 
 # Create your models here.
 class Category(BaseModel):
-    name = models.CharField(max_length=20)
+    name = models.CharField(max_length=20, unique=True)
 
     class Meta:
         verbose_name_plural = "categories"
@@ -33,7 +33,7 @@ class Category(BaseModel):
 
 
 class Ingredient(BaseModel):
-    name = models.CharField(max_length=30)
+    name = models.CharField(max_length=30, unique=True)
 
     def __str__(self):
         return self.name

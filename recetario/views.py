@@ -196,9 +196,9 @@ def view_edit_ingredient(request, ingredient_id):
 
 
 @permission_required("recetario.delete_ingredient", raise_exception=True)
-def view_deleteingredient(request, ingredient_id):
+def view_delete_ingredient(request, ingredient_id):
     """Vista para borrar un ingrediente"""
-    ingredient = get_object_or_404(request, ingredient_id)
+    ingredient = get_object_or_404(Ingredient, ingredient_id)
     if request.method == "POST":
         ingredient.delete()
         return redirect("ingredients")
