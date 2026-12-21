@@ -118,7 +118,7 @@ def view_new_recipe(request):
                 file_bytes = uploaded_file.read()
                 base64_str = base64.b64encode(file_bytes).decode("utf-8")
 
-                instance.base64_content = base64_str
+                instance.image_base64 = base64_str
                 instance.image_mime = uploaded_file.content_type
                 instance.save()
                 form.save()
@@ -126,7 +126,7 @@ def view_new_recipe(request):
                 formset.instance = instance
                 formset.save()
 
-                return redirect("recipe_detail", id=instance.id)
+                return redirect("recipe_detail", recipe_id=instance.id)
 
     else:
         form = RecipeForm()
