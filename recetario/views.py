@@ -60,9 +60,9 @@ def view_edit_category(request, category_id):
             category = form.save()
             logger.info(f"Category {old_name} renamed to {category.name}")
             return redirect("categories")
-        else:
-            form = CategoryForm(instance=old_category)
-        return render(request, "categories/form.html", {"form": form})
+    else:
+        form = CategoryForm(instance=old_category)
+    return render(request, "categories/form.html", {"form": form})
 
 
 @permission_required("recetario.delete_category", raise_exception=True)
@@ -141,7 +141,7 @@ def view_edit_recipe(request, recipe_id):
     old_recipe = get_object_or_404(Recipe, id=recipe_id, user=request.user)
     if request.method == "POST":
         form = RecipeForm(request.POST, request.FILES, instance=old_recipe)
-        formset = RecipeIngredientFormSet(request.POST, instace=old_recipe)
+        formset = RecipeIngredientFormSet(request.POST, instance=old_recipe)
         if form.is_valid() and formset.is_valid():
             with transaction.atomic():
                 form.save()
@@ -193,9 +193,9 @@ def view_edit_ingredient(request, ingredient_id):
         if form.is_valid():
             form.save()
             return redirect("ingredients")
-        else:
-            form = CategoryForm(instance=old_ingrredient)
-        return render(request, "ingredients/form.html", {"form": form})
+    else:
+        form = IngredientForm(instance=old_ingrredient)
+    return render(request, "ingredients/form.html", {"form": form})
 
 
 @permission_required("recetario.delete_ingredient", raise_exception=True)
