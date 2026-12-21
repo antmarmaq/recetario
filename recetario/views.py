@@ -114,7 +114,7 @@ def view_new_recipe(request):
                 instance = form.save(commit=False)
                 instance.user = request.user  # The author is always the logged account
 
-                uploaded_file = request.FILES["file"]
+                uploaded_file = request.FILES.get("file")
                 if uploaded_file:
                     file_bytes = uploaded_file.read()
                     base64_str = base64.b64encode(file_bytes).decode("utf-8")
