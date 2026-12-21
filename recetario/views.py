@@ -115,11 +115,11 @@ def view_new_recipe(request):
                 instance.user = request.user  # The author is always the logged account
 
                 uploaded_file = request.FILES["file"]
-                file_bytes = uploaded_file.read()
-                base64_str = base64.b64encode(file_bytes).decode("utf-8")
-
-                instance.image_base64 = base64_str
-                instance.image_mime = uploaded_file.content_type
+                if uploaded_file:
+                    file_bytes = uploaded_file.read()
+                    base64_str = base64.b64encode(file_bytes).decode("utf-8")
+                    instance.image_base64 = base64_str
+                    instance.image_mime = uploaded_file.content_type
                 instance.save()
                 form.save()
 
@@ -140,7 +140,7 @@ def view_edit_recipe(request, recipe_id):
     """Vista para editar una receta"""
     old_recipe = get_object_or_404(Recipe, id=recipe_id, user=request.user)
     if request.method == "POST":
-        form = RecipeForm(request.POST, instance=old_recipe)
+        form = RecipeForm(request.POST, request.FILES, instance=old_recipe)
         formset = RecipeIngredientFormSet(request.POST, instace=old_recipe)
         if form.is_valid() and formset.is_valid():
             with transaction.atomic():
