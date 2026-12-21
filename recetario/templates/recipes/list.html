@@ -29,8 +29,8 @@
                         <a href="{% url 'recipe_detail' recipe_id=recipe.id %}">🔎</a>
                         {% if user == recipe.user or user.is_superuser %}
                         <a href="/recipes/{{ recipe.id }}/edit">✏️</a>
-                        {% ednif %}
-                        # Continuar en casa
+                        {% endif %}
+                        
                     </td>
                 </tr>
                 {% endfor %}
