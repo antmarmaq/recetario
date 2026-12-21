@@ -53,11 +53,12 @@ def view_new_category(request):
 def view_edit_category(request, category_id):
     """Vista para editar una categoría"""
     old_category = get_object_or_404(Category, id=category_id)
+    old_name = old_category.name
     if request.method == "POST":
         form = CategoryForm(request.POST, instance=old_category)
         if form.is_valid():
             category = form.save()
-            logger.info(f"Category {old_category.name} renamed to {category.name}")
+            logger.info(f"Category {old_name} renamed to {category.name}")
             return redirect("categories")
         else:
             form = CategoryForm(instance=old_category)
