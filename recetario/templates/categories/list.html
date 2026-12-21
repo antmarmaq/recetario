@@ -19,11 +19,10 @@
             <tr>
                 <td>{{ category.name }}</td>
                 <td class="text-center">
-                    <a href="/category/{{ elemento.id }}/">👁</a>
-                    {% if perms.recipes.change_category %}
-                        <a href="/category/{{ category.id }}/edit/">✏️</a>
+                    {% if perms.recetario.change_category %}
+                        <a href="/categories/{{ category.id }}/edit/">✏️</a>
                     {% endif %}
-                    {% if perms.catalogo.delete_categoria %}
+                    {% if perms.recetario.delete_categoria %}
                         <a href="/categories/{{ category.id }}/delete/">🗑️</a>
                     {% endif %}
                 </td>

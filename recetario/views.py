@@ -68,7 +68,7 @@ def view_edit_category(request, category_id):
 @permission_required("recetario.delete_category", raise_exception=True)
 def view_delete_category(request, category_id):
     """Vista para borrar una categoría"""
-    category = get_object_or_404(CategoryForm, id=category_id)
+    category = get_object_or_404(Category, id=category_id)
     if request.method == "POST":
         category.delete()
         return redirect("categories")
@@ -167,7 +167,7 @@ def view_delete_recipe(request, recipe_id):
 # VISTAS DE INGREDIENTES
 def view_ingredients_list(request):
     """Vista de la lista de todos los ingredientes"""
-    all_ingredients = Recipe.objects.all()
+    all_ingredients = Ingredient.objects.all()
     return render(request, "ingredients/list.html", {"recipes": all_ingredients})
 
 
@@ -179,7 +179,10 @@ def view_new_ingredient(request):
         if form.is_valid():
             form.save()
             return redirect("ingredients")
+    else:
+        form = IngredientForm()
 
+    return render(request, "ingredients/form.html", {"form": form})
 
 @permission_required("recetario.change_ingredient", raise_exception=True)
 def view_edit_ingredient(request, ingredient_id):
@@ -198,7 +201,7 @@ def view_edit_ingredient(request, ingredient_id):
 @permission_required("recetario.delete_ingredient", raise_exception=True)
 def view_delete_ingredient(request, ingredient_id):
     """Vista para borrar un ingrediente"""
-    ingredient = get_object_or_404(Ingredient, ingredient_id)
+    ingredient = get_object_or_404(Ingredient, id=ingredient_id)
     if request.method == "POST":
         ingredient.delete()
         return redirect("ingredients")
