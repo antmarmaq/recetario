@@ -24,7 +24,7 @@ class IngredientForm(forms.ModelForm):
 class RecipeForm(forms.ModelForm):
     """Formulario de nueva receta"""
 
-    file = forms.FileField(label="Select a file")
+    file = forms.FileField(label="Select a file", required=False)
 
     class Meta:
         model = Recipe
