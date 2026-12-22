@@ -209,15 +209,7 @@ main {
         0 24px 40px rgba(0, 0, 0, 0.55);
 }
 
-main > * {
-    grid-column: 2;     /* everything goes on the right page */
-    min-width: 0;
-}
-
 main::before {
-    content: "✦\A\A THE\A RECIPE\A BOOK\A\A ✦";
-    white-space: pre;
-    position: absolute;
     top: 2.8rem;
     left: 3.2rem;
     width: calc(50% - 3.2rem - 5rem);
@@ -451,10 +443,6 @@ footer {
             var(--paper);
     }
 
-    main > * {
-        grid-column: 1;
-    }
-
     main::before {
         display: none;
     }
@@ -545,4 +533,33 @@ footer {
     background-color: #f0f0f0;
     padding: 1rem;
     text-align: center;
+}
+
+.page-left  { grid-column: 1; min-width: 0; }
+.page-right { grid-column: 2; min-width: 0; }
+
+.book-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    height: 22rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: var(--pixel);
+    line-height: 2.2;
+    color: var(--cover);
+    background: var(--paper);
+    border: 3px double var(--stitch);
+}
+
+@media (max-width: 960px) {
+    .page-left,
+    .page-right { grid-column: 1; }
+
+    .page-left { margin-bottom: 2rem; }
+
+    /* en móvil se oculta el cartel decorativo */
+    .page-left:has(> .book-title) { display: none; }
 }
