@@ -16,6 +16,9 @@
           <a href="{% url 'home' %}" class="logo">
             <img src="/static/images/logo.png" alt="The Recipe Book" class="logo-img">
           </a>
+            <a href="{% url 'recipes' %}" class="{% if request.resolver_match.url_name == 'recipes' %}active{% endif %}">Recipes</a>
+            <a href="{% url 'categories' %}" class="{% if request.resolver_match.url_name == 'categories' %}active{% endif %}">Categories</a>
+            <a href="{% url 'ingredients' %}" class="{% if request.resolver_match.url_name == 'ingredients' %}active{% endif %}">Ingredients</a>
         </div>
 
         <div class="nav-right">

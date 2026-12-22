@@ -1,3 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
+:root {
+    --desk: #2e2018;
+    --desk-2: #3a281d;
+    --cover: #5b3020;
+    --cover-dark: #3d1f13;
+    --stitch: #d9a066;
+    --paper: #fbf3df;
+    --paper-edge: #e9dcb8;
+    --ink: #3a2a1c;
+    --ink-soft: #7a6652;
+    --accent: sienna;
+    --accent-dark: saddlebrown;
+    --tab-home: #e0a82e;
+    --tab-recipes: #c8643b;
+    --tab-categories: #6f8f4e;
+    --tab-ingredients: #4f7f8c;
+    --tab-profile: #8a5a8f;
+    --pixel: "Press Start 2P", system-ui, monospace;
+    --serif: "Lora", Georgia, "Times New Roman", serif;
+    --book-width: 62rem;
+}
+
+
 * {
     margin: 0;
     padding: 0;
@@ -12,65 +36,186 @@
 
 
 body {
-    font-family: 'Press Start 2P', system-ui;
-    line-height: 1.6;
-    color: #333;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     min-height: 100vh;
+    padding: 1.5rem 1rem 0;
+    background-color: var(--desk);
+    background-image:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 90px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 22px),
+        radial-gradient(ellipse at 50% 30%, var(--desk-2), var(--desk) 70%);
 }
+
 /* Logo */
 .logo-img {
-    height: 2.5rem;
+    height: 1.6rem;
     display: block;
     image-rendering: pixelated;
 }
 
+.logo {
+    padding-top: 0.4rem;
+    padding-bottom: 1.1rem;
+}
+
 /* Barra superior */
 header {
-    background-color: #f0f0f0;
-    padding: 1rem;
-    text-align: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--book-width);
+    margin: 0 auto;
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 0.5rem 1rem;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 0 1.5rem 0 2.5rem;
 }
 
 .nav-left,
-
 .nav-right {
     display: flex;
-    align-items: center;
-    gap: 1.25rem
+    align-items: flex-end;
+    gap: 0.35rem
 }
 
-.logo {
-    font-size: 1.4rem;
+.nav-left a,
+.nav-right > a,
+.user-menu summary {
+    --tab: var(--tab-home);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.1rem 1.1rem;
+    margin-bottom: -14px;
+    font-family: var(--pixel);
+    font-size: 0.6rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #fff8e8;
+    background: var(--tab);
+    border: 3px solid var(--cover-dark);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28);
+    list-style: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
 }
+
+.nav-left a:hover,
+.nav-right > a:hover,
+.user-menu summary:hover {
+    color: #fff;
+    transform: translateY(-5px);
+    filter: brightness(1.08);
+}
+
+.user-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Colores de las pestañas */
+.nav-left a:nth-of-type(1) { --tab: var(--tab-home); }
+.nav-left a:nth-of-type(2) { --tab: var(--tab-recipes); }
+.nav-left a:nth-of-type(3) { --tab: var(--tab-categories); }
+.nav-left a:nth-of-type(4) { --tab: var(--tab-ingredients); }
+.nav-right > a,
+.user-menu summary { --tab: var(--tab-profile); }
+.nav-right > a:nth-of-type(2) { --tab: var(--tab-ingredients); }
+.nav-left a.active,
+.nav-right > a.active {
+    background: var(--paper);
+    color: var(--ink);
+    padding-bottom: calc(1.1rem + 14px);
+    transform: translateY(-4px);
+    box-shadow: none;
+}
+
 
 /* Links */
 a {
-    color: #007bff;
+    color: var(--accent);
     text-decoration: none;
 }
 
 a:hover {
-    color: #004fa4;
+    color: var(--accent-dark);
+}
+
+main a:not(.btn):hover {
+    text-decoration: underline wavy var(--stitch);
+    text-underline-offset: 4px;
 }
 
 /* Main */
 main {
-    padding: 1rem;
+    position: relative;
+    width: 100%;
+    max-width: var(--book-width);
+    margin: 0 auto;
     flex-grow: 1;
+    padding: 2.5rem 3rem 3rem 3.5rem;
+
+    border: 14px solid var(--cover);
+    border-left-width: 30px;
+    border-radius: 6px 10px 10px 6px;
+
+    background:
+        linear-gradient(to right, rgba(60, 30, 10, 0.22), rgba(60, 30, 10, 0) 3.5rem),
+        radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
+        var(--paper);
+
+    box-shadow:
+        6px 6px 0 -2px var(--paper-edge),
+        7px 7px 0 -2px #bfae83,
+        12px 12px 0 -4px var(--paper-edge),
+        13px 13px 0 -4px #bfae83,
+        22px 26px 40px rgba(0, 0, 0, 0.55);
+}
+
+main::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 2px dashed var(--stitch);
+    opacity: 0.55;
+    border-radius: 6px 10px 10px 6px;
+    pointer-events: none;
+}
+
+main::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    right: 3rem;
+    width: 1.4rem;
+    height: 4.5rem;
+    background: linear-gradient(90deg, #a3122b, #c81e3a 60%, #a3122b);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+    filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.3));
+    pointer-events: none;
 }
 
 main h2 {
-    margin-bottom: 1rem;
+    font-family: var(--pixel);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--cover);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px double var(--stitch);
 }
 
 main h2 a {
@@ -78,30 +223,92 @@ main h2 a {
     float: right;
 }
 
+main h3 {
+    font-family: var(--pixel);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--accent-dark);
+    margin: 1.8rem 0 0.8rem;
+}
+
 main ul {
     list-style-type: none;
+}
+
+main p {
+    margin-bottom: 1rem;
+}
+
+main ul li {
+    padding: 0.2rem 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.2rem;
+}
+
+th {
+    font-family: var(--pixel);
+    font-size: 0.6rem;
+    font-weight: 400;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 0.6rem 0.8rem;
+    border-bottom: 3px double var(--stitch);
+}
+
+td {
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px dotted #b9a47a;
+}
+
+tr:hover td {
+    background-color: rgba(217, 160, 102, 0.14);
+}
+
+td.text-center a {
+    font-size: 1.15rem;
+    margin: 0 0.2rem;
 }
 
 /* Botones */
 button,
 .btn {
     display: inline-block;
-    font-size: 0.9 rem;
-    padding: 0.5rem 1rem;
-    background-color: sienna;
-    color: white;
+    font-family: var(--pixel);
+    font-size: 0.65rem;
+    padding: 0.7rem 1.1rem;
+    background-color: var(--accent);
+    color: #fff8e8;
     border: none;
     border-radius: 4px;
+    box-shadow: 0 4px 0 var(--cover-dark);
     cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
 button:hover,
 .btn:hover {
-    background-color: saddlebrown;
+    background-color: var(--accent-dark);
+}
+
+button:active,
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--cover-dark);
 }
 
 a.btn:hover {
-    color: white
+    color: #fff8e8;
+    text-decoration: none;
 }
 
 .btn-secondary {
@@ -123,7 +330,7 @@ form {
 
 label {
     display: block;
-    font-weight: bold;
+    font-weight: 600;
     margin-bottom: 0.25rem;
 }
 
@@ -134,22 +341,101 @@ input[type="password"],
 select,
 textarea {
     width: 100%;
-    padding: 0.5rem;
+    padding: 0.6rem 0.7rem;
     margin-bottom: 1rem;
-    border: 1px solid #ccc;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
+    background: #fffdf6;
+    border: 2px solid #c9b98f;
     border-radius: 4px;
 }
 
-.help-text {
-    color: gray;
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(160, 82, 45, 0.2);
+}
+
+input[type="file"] {
+    margin-bottom: 1rem;
+    font-family: var(--serif);
+}
+
+.help-text,
+.helptext {
+    color: var(--ink-soft);
     font-size: 0.85rem;
+    font-style: italic;
 }
 
 .errorlist {
     list-style: none;
     padding: 0;
-    color:#c00023;
-    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: #b0001f;
+    font-size: 0.95rem;
+}
+
+/* Imagen de la receta */
+.recipe-image {
+    display: block;
+    max-width: min(100%, 28rem);
+    margin: 1.2rem 0;
+    padding: 0.6rem 0.6rem 1.8rem;
+    background: #fff;
+    border: 1px solid #ddd2b4;
+    box-shadow: 3px 4px 10px rgba(60, 30, 10, 0.3);
+    transform: rotate(-1.2deg);
+}
+
+footer {
+    padding: 1.6rem 1rem 1.2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #b79d7a;
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 0.8rem 0.5rem 0;
+        font-size: 1rem;
+    }
+
+    .navbar {
+        padding: 0 0.5rem;
+        gap: 0.3rem;
+    }
+
+    .nav-left a,
+    .nav-right > a,
+    .user-menu summary {
+        padding: 0.5rem 0.6rem 1rem;
+        font-size: 0.5rem;
+        min-height: 2.6rem;
+    }
+
+    main {
+        padding: 1.5rem 1.1rem 2rem 1.4rem;
+        border-width: 10px;
+        border-left-width: 18px;
+    }
+
+    main::after {
+        right: 1rem;
+        height: 3.2rem;
+    }
+
+    main h2 {
+        font-size: 0.9rem;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
 }
 
 /* User dropdown */
@@ -172,31 +458,34 @@ textarea {
 .menu {
     position: absolute;
     right: 0;
-    top: calc(100% + 0.5rem);
+    top: calc(100% + 0.9rem);
     min-width: 12rem;
-    background-color: #ffff;
-    border: 1px solid #ddd;
+    background-color: var(--paper);
+    border: 3px solid var(--cover-dark);
     border-radius: 6px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
-    padding: 0.25rem 0;;
-    z-index: 10;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+    padding: 0.25rem 0;
+    z-index: 20;
 }
 
 .menu a,
 .menu button {
     display: block;
     width: 100%;
-    padding: 0.5rem 1rem;
+    padding: 0.55rem 1rem;
     text-align: left;
-    color: #333;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
     background: none;
     border-radius: 0;
+    box-shadow: none;
 }
 
 .menu a:hover,
 .menu button:hover {
-    background-color: #f0f0f0;
-    color: #333
+    background-color: var(--paper-edge);
+    color: var(--ink);
 }
 
 /* Footer */
