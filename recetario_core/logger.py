@@ -1,4 +1,5 @@
 import logging
+import os
 from logging.config import dictConfig
 
 """Aquí se configura el logger para que escriba en consola y en fichero con distintos niveles"""
@@ -26,6 +27,15 @@ cfg = {
     },
     "loggers": {"recetario": {"handlers": ["consola", "fichero"], "level": "DEBUG"}},
 }
+
+if os.environ.get("VERCEL"):
+    old = cfg["handlers"]["fichero"]
+    cfg["handlers"]["fichero"] = {
+        "class": "logging.StreamHandler",
+        **{key: old[key] for key in ("level", "formatter", "filters") if key in old},
+    }
+
+dictConfig(cfg)
 
 dictConfig(cfg)
 logger = logging.getLogger("recetario")
