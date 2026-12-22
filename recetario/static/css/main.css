@@ -19,6 +19,8 @@
     --pixel: "Press Start 2P", system-ui, monospace;
     --serif: "Lora", Georgia, "Times New Roman", serif;
     --book-width: 62rem;
+    --book-width: 70rem;
+    --cover-w: 12px;
 }
 
 
@@ -97,7 +99,7 @@ header {
     gap: 0.5rem;
     min-height: 3rem;
     padding: 0.6rem 1.1rem 1.1rem;
-    margin-bottom: -14px;
+    margin-bottom: calc(var(--cover-w) * -1);
     font-family: var(--pixel);
     font-size: 0.6rem;
     line-height: 1.2;
@@ -125,6 +127,13 @@ header {
     display: none;
 }
 
+.user-menu summary {
+    max-width: 14rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* Colores de las pestañas */
 .nav-left a:nth-of-type(1) { --tab: var(--tab-home); }
 .nav-left a:nth-of-type(2) { --tab: var(--tab-recipes); }
@@ -137,7 +146,7 @@ header {
 .nav-right > a.active {
     background: var(--paper);
     color: var(--ink);
-    padding-bottom: calc(1.1rem + 14px);
+    padding-bottom: calc(1.1rem + var(--cover-w));
     transform: translateY(-4px);
     box-shadow: none;
 }
@@ -161,46 +170,79 @@ main a:not(.btn):hover {
 /* Main */
 main {
     position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    align-content: start;
     width: 100%;
     max-width: var(--book-width);
+    min-height: 34rem;
     margin: 0 auto;
     flex-grow: 1;
-    padding: 2.5rem 3rem 3rem 3.5rem;
+    padding: 2.8rem 3.2rem 3.4rem;
 
-    border: 14px solid var(--cover);
-    border-left-width: 30px;
-    border-radius: 6px 10px 10px 6px;
+    border: var(--cover-w) solid var(--cover);
+    border-radius: 8px;
 
     background:
-        linear-gradient(to right, rgba(60, 30, 10, 0.22), rgba(60, 30, 10, 0) 3.5rem),
-        radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
+        linear-gradient(90deg,
+            transparent calc(50% - 4.5rem),
+            rgba(70, 35, 12, 0.10) calc(50% - 1.2rem),
+            rgba(70, 35, 12, 0.38) calc(50% - 0.1rem),
+            rgba(40, 18, 6, 0.55) 50%,
+            rgba(70, 35, 12, 0.38) calc(50% + 0.1rem),
+            rgba(70, 35, 12, 0.10) calc(50% + 1.2rem),
+            transparent calc(50% + 4.5rem)),
+        repeating-linear-gradient(to bottom,
+            transparent 0 2.2rem,
+            rgba(120, 90, 50, 0.13) 2.2rem calc(2.2rem + 1px)) left top / 50% 100% no-repeat,
         var(--paper);
 
     box-shadow:
-        6px 6px 0 -2px var(--paper-edge),
-        7px 7px 0 -2px #bfae83,
-        12px 12px 0 -4px var(--paper-edge),
-        13px 13px 0 -4px #bfae83,
-        22px 26px 40px rgba(0, 0, 0, 0.55);
+        inset 0 -4px 0 #e6d9b4,
+        inset 0 -5px 0 #bfae83,
+        inset 4px 0 0 #e6d9b4,
+        inset 5px 0 0 #bfae83,
+        inset -4px 0 0 #e6d9b4,
+        inset -5px 0 0 #bfae83,
+        inset 0 0 40px rgba(120, 80, 30, 0.18),
+        0 24px 40px rgba(0, 0, 0, 0.55);
+}
+
+main > * {
+    grid-column: 2;     /* everything goes on the right page */
+    min-width: 0;
 }
 
 main::before {
-    content: "";
+    content: "✦\A\A THE\A RECIPE\A BOOK\A\A ✦";
+    white-space: pre;
     position: absolute;
-    inset: -8px;
-    border: 2px dashed var(--stitch);
-    opacity: 0.55;
-    border-radius: 6px 10px 10px 6px;
+    top: 2.8rem;
+    left: 3.2rem;
+    width: calc(50% - 3.2rem - 5rem);
+    height: 22rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--pixel);
+    font-size: 1rem;
+    line-height: 2.2;
+    color: var(--cover);
+    background: var(--paper);
+    border: 3px double var(--stitch);
     pointer-events: none;
 }
 
 main::after {
     content: "";
     position: absolute;
-    top: -14px;
-    right: 3rem;
+    top: calc(var(--cover-w) * -1);
+    left: 50%;
+    margin-left: -0.7rem;
     width: 1.4rem;
-    height: 4.5rem;
+    height: 5rem;
     background: linear-gradient(90deg, #a3122b, #c81e3a 60%, #a3122b);
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
     filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.3));
@@ -268,6 +310,7 @@ th {
 td {
     padding: 0.7rem 0.8rem;
     border-bottom: 1px dotted #b9a47a;
+    overflow-wrap: break-word;
 }
 
 tr:hover td {
@@ -398,6 +441,32 @@ footer {
     color: #b79d7a;
 }
 
+@media (max-width: 960px) {
+    main {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding: 2rem 1.8rem 2.4rem 2.4rem;
+        background:
+            linear-gradient(to right, rgba(60, 30, 10, 0.22), rgba(60, 30, 10, 0) 2.5rem),
+            var(--paper);
+    }
+
+    main > * {
+        grid-column: 1;
+    }
+
+    main::before {
+        display: none;
+    }
+
+    main::after {
+        left: auto;
+        right: 2rem;
+        margin-left: 0;
+        height: 3.6rem;
+    }
+}
+
 @media (max-width: 720px) {
     body {
         padding: 0.8rem 0.5rem 0;
@@ -436,23 +505,6 @@ footer {
         display: block;
         overflow-x: auto;
     }
-}
-
-/* User dropdown */
-.user-menu {
-    position: relative;
-}
-
-.user-menu summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 0.5rem 1rem;
-    border: 1px solid #ccc;
-    border-radius: 999px;
-}
-
-.user-menu summary:hover {
-    background-color: #f5f5f5;
 }
 
 .menu {
